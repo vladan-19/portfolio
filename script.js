@@ -1,6 +1,4 @@
 document.documentElement.classList.add("js");
-// Godina u footeru
-document.getElementById("year").textContent = new Date().getFullYear();
 
 // ===== Jezik (SR / EN) =====
 const T = window.TRANSLATIONS || {};
@@ -48,26 +46,6 @@ document.querySelectorAll(".lang-switch__btn").forEach((b) => {
 });
 setLang(getInitialLang(), false);
 
-// Kopiranje email adrese
-const toast = document.querySelector(".toast");
-let toastTimer;
-function showToast(msg) {
-  toast.textContent = msg;
-  toast.classList.add("is-visible");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2000);
-}
-document.querySelectorAll("[data-copy]").forEach((btn) => {
-  btn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy);
-      showToast(t("copy.done"));
-    } catch {
-      showToast(btn.dataset.copy);
-    }
-  });
-});
-
 // Animacija pojavljivanja pri skrolovanju
 const items = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
@@ -95,3 +73,101 @@ const header = document.querySelector(".header");
 const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
+
+// ===== CV pregled (PDF.js — radi i na telefonima gdje iframe ne prikazuje PDF) =====
+const CV_URL = "assets/cv.pdf";
+const PDFJS = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/";
+const cvModal = document.querySelector(".cv-modal");
+const cvBody = cvModal && cvModal.querySelector(".cv-modal__body");
+let cvDoc = null;
+let cvRenderedWidth = 0;
+let cvZoom = 1;
+const CV_ZOOMS = [1, 1.5, 2, 3];
+const CV_MAX_PIXELS = 12e6; // ispod iOS limita za canvas (~16,7 MP)
+let cvLoading = null;
+
+function cvStatus(key) {
+  cvBody.innerHTML = `<p class="cv-modal__status">${t(key)}</p>`;
+}
+
+async function cvLoad() {
+  if (cvDoc) return cvDoc;
+  if (!cvLoading) {
+    cvLoading = (async () => {
+      const pdfjs = await import(PDFJS + "pdf.min.mjs");
+      pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs";
+      cvDoc = await pdfjs.getDocument(CV_URL).promise;
+      return cvDoc;
+    })();
+    cvLoading.catch(() => { cvLoading = null; });
+  }
+  return cvLoading;
+}
+
+async function cvRender() {
+  const fit = cvBody.clientWidth - 2 * parseFloat(getComputedStyle(cvBody).paddingLeft || 0);
+  const width = fit * cvZoom;
+  if (!cvDoc || fit <= 0 || Math.abs(width - cvRenderedWidth) < 2) return;
+  cvRenderedWidth = width;
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  const frag = document.createDocumentFragment();
+  for (let i = 1; i <= cvDoc.numPages; i++) {
+    const page = await cvDoc.getPage(i);
+    const base = page.getViewport({ scale: 1 });
+    const scale = width / base.width;
+    let px = scale * dpr;
+    const area = base.width * base.height * px * px;
+    if (area > CV_MAX_PIXELS) px *= Math.sqrt(CV_MAX_PIXELS / area);
+    const vp = page.getViewport({ scale: px });
+    const canvas = document.createElement("canvas");
+    canvas.className = "cv-modal__page";
+    canvas.width = Math.floor(vp.width);
+    canvas.height = Math.floor(vp.height);
+    canvas.style.width = Math.floor(base.width * scale) + "px";
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", `CV — ${i}/${cvDoc.numPages}`);
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
+    frag.appendChild(canvas);
+  }
+  cvBody.innerHTML = "";
+  cvBody.appendChild(frag);
+}
+
+async function cvOpen() {
+  if (typeof cvModal.showModal !== "function") { location.href = CV_URL; return; }
+  cvModal.showModal();
+  document.documentElement.classList.add("modal-open");
+  cvZoom = 1;
+  cvRenderedWidth = 0;
+  if (!cvDoc) cvStatus("cv.loading");
+  try {
+    await cvLoad();
+    await cvRender();
+  } catch (err) {
+    cvRenderedWidth = 0;
+    cvStatus("cv.error");
+  }
+}
+
+if (cvModal) {
+  document.querySelectorAll("[data-cv-open]").forEach((a) => {
+    a.addEventListener("click", (e) => { e.preventDefault(); cvOpen(); });
+  });
+  cvModal.querySelectorAll("[data-cv-zoom]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const i = CV_ZOOMS.indexOf(cvZoom) + Number(b.dataset.cvZoom);
+      if (i < 0 || i >= CV_ZOOMS.length || !cvDoc) return;
+      cvZoom = CV_ZOOMS[i];
+      cvRender();
+    });
+  });
+  cvModal.querySelector("[data-cv-close]").addEventListener("click", () => cvModal.close());
+  // Klik van dokumenta (na zatamnjenu pozadinu) zatvara prozor
+  cvModal.addEventListener("click", (e) => { if (e.target === cvModal) cvModal.close(); });
+  cvModal.addEventListener("close", () => document.documentElement.classList.remove("modal-open"));
+  let cvResizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(cvResizeTimer);
+    cvResizeTimer = setTimeout(() => { if (cvModal.open) cvRender(); }, 200);
+  });
+}
