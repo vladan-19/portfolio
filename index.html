@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vaše Ime | Web dizajner i developer</title>
+  <meta name="description" content="Portfolio — dizajn i izrada modernih web sajtova: Dermatology Online, Youth Caucus, Sulonius i drugi projekti." />
+  <meta name="theme-color" content="#0b0b0c" />
+  <link rel="alternate" hreflang="sr" href="?lang=sr" />
+  <link rel="alternate" hreflang="en" href="?lang=en" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <a href="#" class="logo" data-i18n-aria-label="nav.home" aria-label="Početna">VS</a>
+    <div class="header__right">
+      <div class="lang-switch" role="group" aria-label="Jezik / Language">
+        <button type="button" class="lang-switch__btn" data-lang="sr" aria-pressed="true">SR</button>
+        <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="contact-pill">
+        <a href="mailto:kontakt@vasdomen.rs?subject=Saradnja" class="contact-pill__link" data-i18n="nav.contact" data-i18n-href="mail.href">Kontakt</a>
+        <button class="contact-pill__copy" type="button" data-copy="kontakt@vasdomen.rs" data-i18n-aria-label="copy.label" aria-label="Kopiraj email adresu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO ===== -->
+    <section class="hero container">
+      <h1 class="hero__title reveal" data-i18n="hero.title">Pretvaram ideje u brze, lijepe i funkcionalne web sajtove</h1>
+      <p class="hero__text reveal" data-i18n="hero.text">
+        Ja sam <strong>Vaše Ime</strong>, web dizajner i developer. Pravim sajtove za
+        <strong>zdravstvo, organizacije, fotografe</strong> i lične brendove — od prve skice do objave.
+      </p>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="projects container" id="projekti" aria-labelledby="projekti-naslov">
+      <h2 id="projekti-naslov" class="sr-only" data-i18n="projects.heading">Izabrani projekti</h2>
+      <div class="grid">
+
+        <a class="card reveal" href="https://www.dermatologyonline.rs/" target="_blank" rel="noopener">
+          <div class="card__media">
+            <img src="assets/projects/dermatology.jpg" alt="Početna stranica sajta Dermatology Online" data-i18n-alt="p1.alt" loading="lazy" />
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Dermatology Online</h3>
+            <p class="card__desc" data-i18n="p1.desc">Platforma za online dermatološke konsultacije — jasan put od prvog klika do zakazane konsultacije.</p>
+            <ul class="tags"><li>Design</li><li>Development</li><li>Webflow</li></ul>
+          </div>
+        </a>
+
+        <a class="card reveal" href="https://www.youthcaucus.rs/" target="_blank" rel="noopener">
+          <div class="card__media">
+            <img src="assets/projects/youthcaucus.jpg" alt="Početna stranica sajta Youth Caucus" data-i18n-alt="p2.alt" loading="lazy" />
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Youth Caucus</h3>
+            <p class="card__desc" data-i18n="p2.desc">Sajt organizacije koja okuplja mlade oko globalne saradnje, obrazovanja i dijaloga — projekti, događaji i blog.</p>
+            <ul class="tags"><li>Design</li><li>Development</li><li>Webflow</li></ul>
+          </div>
+        </a>
+
+        <a class="card reveal" href="https://www.sulonius.com/" target="_blank" rel="noopener">
+          <div class="card__media">
+            <img src="assets/projects/sulonius.jpg" alt="Galerija fotografija na sajtu Sulonius" data-i18n-alt="p3.alt" loading="lazy" />
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Sulonius</h3>
+            <p class="card__desc" data-i18n="p3.desc">Fotografski portfolio sa beskonačnom mozaik-galerijom koja stavlja fotografije u prvi plan.</p>
+            <ul class="tags"><li>Design</li><li>Development</li><li>PHP/MySQL</li></ul>
+          </div>
+        </a>
+
+        <!-- Demo projekat: kad dobijete pravi link, zamijenite href ispod i uklonite klasu "card--soon" -->
+        <a class="card card--soon reveal" href="https://www.niklaspeterson.com/" target="_blank" rel="noopener">
+          <div class="card__media">
+            <img src="assets/projects/demo.jpg" alt="Cycle Swift — demo projekat" data-i18n-alt="p4.alt" loading="lazy" />
+            <span class="card__soon" data-i18n="p4.soon">Link uskoro</span>
+            <span class="card__arrow" aria-hidden="true">↗</span>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Cycle Swift</h3>
+            <p class="card__desc" data-i18n="p4.desc">Minimalistički portfolio u tamnoj temi sa studijama slučaja i suptilnim animacijama.</p>
+            <ul class="tags"><li class="tag--accent">Demo project</li><li>Next.js</li><li>React</li><li>Supabase</li></ul>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section class="about container" id="o-meni">
+      <h2 class="section-title reveal" data-i18n="about.title">O meni</h2>
+      <div class="about__grid">
+        <div class="about__text reveal">
+          <p data-i18n="about.p1">Volim da radim tamo gdje se spajaju dizajn, tehnologija i jasna poruka. Svaki projekat počinjem pitanjem: <em>šta posjetilac treba da uradi i kako mu to olakšati?</em></p>
+          <p data-i18n="about.p2">Bavim se cijelim procesom — od strukture i vizuelnog identiteta, preko izrade i optimizacije brzine, do SEO osnova i objave. Rezultat su sajtovi koji izgledaju dobro na svakom ekranu i lako se održavaju.</p>
+        </div>
+        <ul class="services reveal">
+          <li><span>01</span><b data-i18n="svc.1">Web dizajn i UI</b></li>
+          <li><span>02</span><b data-i18n="svc.2">Izrada sajtova (front-end)</b></li>
+          <li><span>03</span><b data-i18n="svc.3">Webflow / WordPress / CMS</b></li>
+          <li><span>04</span><b data-i18n="svc.4">Optimizacija brzine i SEO</b></li>
+          <li><span>05</span><b data-i18n="svc.5">Održavanje i podrška</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== STATS ===== -->
+    <section class="stats container reveal" data-i18n-aria-label="stats.label" aria-label="Ukratko">
+      <div class="stat"><strong>4+</strong><span data-i18n="stats.1">objavljena projekta</span></div>
+      <div class="stat"><strong>100%</strong><span data-i18n="stats.2">responzivni dizajn</span></div>
+      <div class="stat"><strong>SR / EN</strong><span data-i18n="stats.3">višejezični sajtovi</span></div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section class="cta container reveal" id="kontakt">
+      <h2 class="cta__title" data-i18n="cta.title">Hajde da napravimo nešto zajedno!</h2>
+      <p class="cta__text" data-i18n="cta.text">Imate ideju ili vam treba novi sajt? Pišite mi — odgovaram u roku od 24 sata.</p>
+      <div class="contact-pill contact-pill--lg">
+        <a href="mailto:kontakt@vasdomen.rs?subject=Saradnja" class="contact-pill__link" data-i18n="cta.button" data-i18n-href="mail.href">Pošalji poruku</a>
+        <button class="contact-pill__copy" type="button" data-copy="kontakt@vasdomen.rs" data-i18n-aria-label="copy.label" aria-label="Kopiraj email adresu">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer container">
+    <div class="footer__cols">
+      <div>
+        <h4 data-i18n="footer.projects">Projekti</h4>
+        <a href="https://www.dermatologyonline.rs/" target="_blank" rel="noopener">Dermatology Online</a>
+        <a href="https://www.youthcaucus.rs/" target="_blank" rel="noopener">Youth Caucus</a>
+        <a href="https://www.sulonius.com/" target="_blank" rel="noopener">Sulonius</a>
+      </div>
+      <div>
+        <h4 data-i18n="footer.contact">Kontakt</h4>
+        <a href="mailto:kontakt@vasdomen.rs">Email</a>
+        <a href="#" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> Vaše Ime. <span data-i18n="footer.rights">Sva prava zadržana.</span></p>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
