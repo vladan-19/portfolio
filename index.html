@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=22" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -49,11 +49,11 @@
           </div>
         </div>
         <ul class="skills reveal" data-i18n-aria-label="skills.label" aria-label="Vještine">
-          <li><span>01</span><b data-i18n="svc.1">Web dizajn i UI</b></li>
-          <li><span>02</span><b data-i18n="svc.2">HTML, CSS, JavaScript</b></li>
-          <li><span>03</span><b data-i18n="svc.3">React / Next.js</b></li>
-          <li><span>04</span><b data-i18n="svc.4">PHP / MySQL, Supabase</b></li>
-          <li><span>05</span><b data-i18n="svc.5">Webflow</b></li>
+          <li><span class="skills__dot" aria-hidden="true"></span><b data-i18n="svc.1">Web dizajn i UI</b></li>
+          <li><span class="skills__dot" aria-hidden="true"></span><b data-i18n="svc.2">HTML, CSS, JavaScript</b></li>
+          <li><span class="skills__dot" aria-hidden="true"></span><b data-i18n="svc.3">React / Next.js, Supabase</b></li>
+          <li><span class="skills__dot" aria-hidden="true"></span><b data-i18n="svc.4">PHP / MySQL</b></li>
+          <li><span class="skills__dot" aria-hidden="true"></span><b data-i18n="svc.5">Webflow</b></li>
         </ul>
       </div>
     </section>
@@ -99,16 +99,14 @@
           </div>
         </a>
 
-        <!-- Demo projekat: kad dobijete pravi link, zamijenite href ispod i uklonite klasu "card--soon" -->
-        <a class="card card--soon reveal" href="https://www.niklaspeterson.com/" target="_blank" rel="noopener">
+        <a class="card reveal" href="https://cycleswift.vercel.app/" target="_blank" rel="noopener">
           <div class="card__media">
-            <img src="assets/projects/demo.jpg" alt="Cycle Swift — demo projekat" data-i18n-alt="p4.alt" loading="lazy" />
-            <span class="card__soon" data-i18n="p4.soon">Link uskoro</span>
+            <img src="assets/projects/cycleswift.jpg" alt="Cycle Swift — demo projekat" data-i18n-alt="p4.alt" loading="lazy" />
             <span class="card__arrow" aria-hidden="true">↗</span>
           </div>
           <div class="card__body">
             <h3 class="card__title">Cycle Swift</h3>
-            <p class="card__desc" data-i18n="p4.desc">Minimalistički portfolio u tamnoj temi sa studijama slučaja i suptilnim animacijama.</p>
+            <p class="card__desc" data-i18n="p4.desc">Web shop za bicikle, komponente i opremu — katalog modela, korisnički nalozi i mapa servisa.</p>
             <ul class="tags"><li class="tag--accent">Demo project</li><li>Next.js</li><li>React</li><li>Supabase</li></ul>
           </div>
         </a>
@@ -150,7 +148,7 @@
     </div>
   </dialog>
 
-  <script src="i18n.js?v=18"></script>
-  <script src="script.js?v=18"></script>
+  <script src="i18n.js?v=22"></script>
+  <script src="script.js?v=22"></script>
 </body>
 </html>

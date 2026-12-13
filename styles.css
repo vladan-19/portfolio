@@ -143,11 +143,11 @@ a { color: inherit; }
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
 }
 .skills li {
-  display: flex; align-items: baseline; gap: var(--space-3);
+  display: flex; align-items: center; gap: var(--space-3);
   padding: 22px 0; border-bottom: 1px solid var(--border); font-weight: 500;
 }
 .skills li:last-child { border-bottom: 0; }
-.skills span { color: var(--accent); font-variant-numeric: tabular-nums; font-size: 13px; letter-spacing: .04em; }
+.skills__dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); transform: translateY(-2px); }
 .skills b { font-weight: inherit; }
 
 /* ===== Projekti ===== */
