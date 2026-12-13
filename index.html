@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=18" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -19,7 +19,7 @@
 
   <!-- ===== HEADER ===== -->
   <header class="header">
-    <a href="#" class="logo" data-i18n-aria-label="nav.home" aria-label="Početna">VS</a>
+    <a href="#" class="brand" data-i18n-aria-label="nav.home" aria-label="Početna"><span class="logo" aria-hidden="true">VS</span><span class="brand__text" aria-hidden="true">Portfolio</span></a>
     <div class="header__right">
       <div class="lang-switch" role="group" aria-label="Jezik / Language">
         <button type="button" class="lang-switch__btn" data-lang="sr" aria-pressed="true">SR</button>
@@ -32,14 +32,28 @@
   </header>
 
   <main>
-    <!-- ===== HERO ===== -->
+    <!-- ===== HERO (ime, CV, o meni, vještine) ===== -->
     <section class="hero container">
-      <div class="hero__head reveal">
-        <h1 class="hero__title" data-i18n="hero.title">Vaše Ime</h1>
-        <!-- CV se nalazi u assets/cv.pdf -->
-        <a class="cv-link" href="assets/cv.pdf" data-cv-open aria-haspopup="dialog"><span data-i18n="hero.cv">Pogledaj CV</span> <span aria-hidden="true">↗</span></a>
+      <div class="hero__grid">
+        <div class="hero__main">
+          <div class="hero__head reveal">
+            <h1 class="hero__title" data-i18n="hero.title">Vaše Ime</h1>
+            <!-- CV se nalazi u assets/cv.pdf -->
+            <a class="cv-link" href="assets/cv.pdf" data-cv-open aria-haspopup="dialog"><span data-i18n="hero.cv">Pogledaj CV</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero__text reveal" data-i18n="hero.text"><strong>Web dizajner i developer</strong></p>
+          <div class="hero__about reveal">
+            <p data-i18n="about.p1">Bavim se dizajnom i izradom web sajtova — od strukture i vizuelnog izgleda do front-end implementacije i objave. Detaljniji pregled obrazovanja i iskustva nalazi se u mom CV-ju.</p>
+          </div>
+        </div>
+        <ul class="skills reveal" data-i18n-aria-label="skills.label" aria-label="Vještine">
+          <li><span>01</span><b data-i18n="svc.1">Web dizajn i UI</b></li>
+          <li><span>02</span><b data-i18n="svc.2">HTML, CSS, JavaScript</b></li>
+          <li><span>03</span><b data-i18n="svc.3">React / Next.js</b></li>
+          <li><span>04</span><b data-i18n="svc.4">PHP / MySQL, Supabase</b></li>
+          <li><span>05</span><b data-i18n="svc.5">Webflow</b></li>
+        </ul>
       </div>
-      <p class="hero__text reveal" data-i18n="hero.text"><strong>Web dizajner i developer</strong></p>
     </section>
 
     <!-- ===== PROJECTS ===== -->
@@ -100,23 +114,6 @@
       </div>
     </section>
 
-    <!-- ===== ABOUT ===== -->
-    <section class="about container" id="o-meni">
-      <h2 class="section-title reveal" data-i18n="about.title">O meni</h2>
-      <div class="about__grid">
-        <div class="about__text reveal">
-          <p data-i18n="about.p1">Bavim se dizajnom i izradom web sajtova — od strukture i vizuelnog izgleda do front-end implementacije i objave. Detaljniji pregled obrazovanja i iskustva nalazi se u mom CV-ju.</p>
-        </div>
-        <ul class="services reveal" data-i18n-aria-label="skills.label" aria-label="Vještine">
-          <li><span>01</span><b data-i18n="svc.1">Web dizajn i UI</b></li>
-          <li><span>02</span><b data-i18n="svc.2">HTML, CSS, JavaScript</b></li>
-          <li><span>03</span><b data-i18n="svc.3">React / Next.js</b></li>
-          <li><span>04</span><b data-i18n="svc.4">PHP / MySQL, Supabase</b></li>
-          <li><span>05</span><b data-i18n="svc.5">Webflow / WordPress</b></li>
-        </ul>
-      </div>
-    </section>
-
     <!-- ===== KONTAKT ===== -->
     <section class="cta container reveal" id="kontakt">
       <h2 class="cta__title" data-i18n="cta.title">Kontakt</h2>
@@ -151,7 +148,7 @@
     </div>
   </dialog>
 
-  <script src="i18n.js?v=10"></script>
-  <script src="script.js?v=10"></script>
+  <script src="i18n.js?v=18"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>

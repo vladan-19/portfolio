@@ -30,14 +30,13 @@ window.TRANSLATIONS = {
     "p4.soon": "Link uskoro",
     "p4.desc": "Minimalistički portfolio u tamnoj temi sa studijama slučaja i suptilnim animacijama.",
 
-    "about.title": "O meni",
     "about.p1": "Bavim se dizajnom i izradom web sajtova — od strukture i vizuelnog izgleda do front-end implementacije i objave. Detaljniji pregled obrazovanja i iskustva nalazi se u mom CV-ju.",
     "skills.label": "Vještine",
     "svc.1": "Web dizajn i UI",
     "svc.2": "HTML, CSS, JavaScript",
     "svc.3": "React / Next.js",
     "svc.4": "PHP / MySQL, Supabase",
-    "svc.5": "Webflow / WordPress",
+    "svc.5": "Webflow",
 
     "cta.title": "Kontakt",
     "cta.text": "kontakt@vasdomen.rs",
@@ -72,14 +71,13 @@ window.TRANSLATIONS = {
     "p4.soon": "Link coming soon",
     "p4.desc": "A minimalist dark-themed portfolio with case studies and subtle animations.",
 
-    "about.title": "About",
     "about.p1": "I design and build websites — from structure and visual design to front-end implementation and launch. A detailed overview of my education and experience is in my CV.",
     "skills.label": "Skills",
     "svc.1": "Web design & UI",
     "svc.2": "HTML, CSS, JavaScript",
     "svc.3": "React / Next.js",
     "svc.4": "PHP / MySQL, Supabase",
-    "svc.5": "Webflow / WordPress",
+    "svc.5": "Webflow",
 
     "cta.title": "Contact",
     "cta.text": "kontakt@vasdomen.rs",
