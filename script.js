@@ -119,15 +119,35 @@ async function cvRender() {
     const area = base.width * base.height * px * px;
     if (area > CV_MAX_PIXELS) px *= Math.sqrt(CV_MAX_PIXELS / area);
     const vp = page.getViewport({ scale: px });
+    const pageEl = document.createElement("div");
+    pageEl.className = "cv-modal__page";
+    pageEl.style.width = Math.floor(base.width * scale) + "px";
     const canvas = document.createElement("canvas");
-    canvas.className = "cv-modal__page";
     canvas.width = Math.floor(vp.width);
     canvas.height = Math.floor(vp.height);
-    canvas.style.width = Math.floor(base.width * scale) + "px";
     canvas.setAttribute("role", "img");
     canvas.setAttribute("aria-label", `CV — ${i}/${cvDoc.numPages}`);
     await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp }).promise;
-    frag.appendChild(canvas);
+    pageEl.appendChild(canvas);
+    // Canvas nema linkove — preko njega stavljamo prave <a> elemente iz PDF anotacija
+    const cssVp = page.getViewport({ scale });
+    const annots = await page.getAnnotations({ intent: "display" });
+    for (const an of annots) {
+      if (an.subtype !== "Link" || !an.url) continue;
+      const [x1, y1, x2, y2] = cssVp.convertToViewportRectangle(an.rect);
+      const a = document.createElement("a");
+      a.className = "cv-modal__link";
+      a.href = an.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.setAttribute("aria-label", an.url.replace(/^mailto:/, ""));
+      a.style.left = Math.min(x1, x2) + "px";
+      a.style.top = Math.min(y1, y2) + "px";
+      a.style.width = Math.abs(x2 - x1) + "px";
+      a.style.height = Math.abs(y2 - y1) + "px";
+      pageEl.appendChild(a);
+    }
+    frag.appendChild(pageEl);
   }
   cvBody.innerHTML = "";
   cvBody.appendChild(frag);

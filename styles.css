@@ -223,7 +223,11 @@ h1, h2, h3 { text-wrap: balance; }
   padding: 20px; background: #1a1a1d;
 }
 .cv-modal__body:focus-visible { outline: none; }
-.cv-modal__page { display: block; margin: 0 auto 20px; height: auto; background: #fff; border-radius: 4px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.cv-modal__page { display: block; margin: 0 auto 20px; height: auto; background: #fff; border-radius: 4px; position: relative; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+.cv-modal__page canvas { display: block; width: 100%; height: auto; }
+.cv-modal__link { position: absolute; border-radius: 2px; }
+.cv-modal__link:hover { background: rgba(37, 99, 235, .12); }
+.cv-modal__link:focus-visible { outline: 2px solid #2563eb; outline-offset: 1px; }
 .cv-modal__status { margin: 40px auto; color: var(--muted); text-align: center; }
 .cv-modal__status a { color: var(--text); }
 
