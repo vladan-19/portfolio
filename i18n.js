@@ -19,7 +19,7 @@ window.TRANSLATIONS = {
 
     "projects.heading": "Projekti",
     "p1.alt": "Početna stranica sajta Dermatology Online",
-    "p1.desc": "Platforma za online dermatološke konsultacije — jasan put od prvog klika do zakazane konsultacije.",
+    "p1.desc": "Platforma za online dermatološke konsultacije",
     "p2.alt": "Početna stranica sajta Youth Caucus",
     "p2.desc": "Sajt organizacije koja okuplja mlade oko globalne saradnje, obrazovanja i dijaloga — projekti, događaji i blog.",
     "p3.alt": "Galerija fotografija na sajtu Sulonius",
@@ -59,7 +59,7 @@ window.TRANSLATIONS = {
 
     "projects.heading": "Projects",
     "p1.alt": "Dermatology Online homepage",
-    "p1.desc": "An online dermatology consultation platform — a clear path from the first click to a booked consultation.",
+    "p1.desc": "An online dermatology consultation platform",
     "p2.alt": "Youth Caucus homepage",
     "p2.desc": "Website for an organization that brings young people together around global cooperation, education and dialogue — projects, events and a blog.",
     "p3.alt": "Photo gallery on the Sulonius website",
