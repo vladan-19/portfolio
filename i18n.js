@@ -3,14 +3,12 @@
 // Ključevi odgovaraju atributima data-i18n, data-i18n-alt, data-i18n-aria-label i data-i18n-href u index.html.
 window.TRANSLATIONS = {
   sr: {
-    "meta.title": "Vaše Ime | Portfolio",
-    "meta.description": "Portfolio — izbor radova: Dermatology Online, Youth Caucus, Sulonius i drugi projekti.",
+    "meta.title": "Vladan Sulaver | Portfolio",
+    "meta.description": "Vladan Sulaver — junior full-stack developer. Izbor radova: Dermatology Online, Youth Caucus, Sulonius i Cycle Swift.",
     "nav.home": "Početna",
     "nav.contact": "Kontakt",
-    "mail.href": "mailto:kontakt@vasdomen.rs",
 
-    "hero.title": "Vaše Ime",
-    "hero.text": "<strong>Web dizajner i developer</strong>",
+    "hero.text": "<strong>Junior full-stack developer</strong> · Istočno Sarajevo, BiH",
     "hero.cv": "Pogledaj CV",
     "cv.download": "Preuzmi CV",
     "cv.close": "Zatvori",
@@ -30,7 +28,7 @@ window.TRANSLATIONS = {
     "p4.soon": "Link uskoro",
     "p4.desc": "Web shop za bicikle, komponente i opremu — katalog modela, korisnički nalozi i mapa servisa.",
 
-    "about.p1": "Bavim se dizajnom i izradom web sajtova — od strukture i vizuelnog izgleda do front-end implementacije i objave. Detaljniji pregled obrazovanja i iskustva nalazi se u mom CV-ju.",
+    "about.p1": "Diplomirani inženjer računarstva i informatike i freelance web developer. Dizajniram, razvijam i održavam web sajtove i aplikacije — od Webflowa do Next.js-a, Supabasea, PHP-a i MySQL-a. Tražim prvu stalnu poziciju u IT-u.",
     "skills.label": "Vještine",
     "svc.1": "Web dizajn i UI",
     "svc.2": "HTML, CSS, JavaScript",
@@ -38,20 +36,19 @@ window.TRANSLATIONS = {
     "svc.4": "PHP / MySQL",
     "svc.5": "Webflow",
 
+
     "cta.title": "Kontakt",
-    "cta.text": "kontakt@vasdomen.rs",
+    "cta.text": "vladansulaver@gmail.com",
     "cta.button": "Pošalji poruku"
   },
 
   en: {
-    "meta.title": "Your Name | Portfolio",
-    "meta.description": "Portfolio — selected work: Dermatology Online, Youth Caucus, Sulonius and more.",
+    "meta.title": "Vladan Sulaver | Portfolio",
+    "meta.description": "Vladan Sulaver — junior full-stack developer. Selected work: Dermatology Online, Youth Caucus, Sulonius and Cycle Swift.",
     "nav.home": "Home",
     "nav.contact": "Contact",
-    "mail.href": "mailto:kontakt@vasdomen.rs",
 
-    "hero.title": "Your Name",
-    "hero.text": "<strong>Web designer and developer</strong>",
+    "hero.text": "<strong>Junior full-stack developer</strong> · Istočno Sarajevo, Bosnia and Herzegovina",
     "hero.cv": "View CV",
     "cv.download": "Download CV",
     "cv.close": "Close",
@@ -71,7 +68,7 @@ window.TRANSLATIONS = {
     "p4.soon": "Link coming soon",
     "p4.desc": "An online store for bikes, components and gear — a model catalogue, user accounts and a service map.",
 
-    "about.p1": "I design and build websites — from structure and visual design to front-end implementation and launch. A detailed overview of my education and experience is in my CV.",
+    "about.p1": "Computer science and informatics engineer and freelance web developer. I design, build and maintain websites and web apps — from Webflow to Next.js, Supabase, PHP and MySQL. Looking for my first full-time position in IT.",
     "skills.label": "Skills",
     "svc.1": "Web design & UI",
     "svc.2": "HTML, CSS, JavaScript",
@@ -79,8 +76,9 @@ window.TRANSLATIONS = {
     "svc.4": "PHP / MySQL",
     "svc.5": "Webflow",
 
+
     "cta.title": "Contact",
-    "cta.text": "kontakt@vasdomen.rs",
+    "cta.text": "vladansulaver@gmail.com",
     "cta.button": "Send a message"
   }
 };

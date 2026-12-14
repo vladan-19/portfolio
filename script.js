@@ -6,14 +6,9 @@ const LANGS = ["sr", "en"];
 let currentLang = "sr";
 const t = (key) => (T[currentLang] && T[currentLang][key]) || (T.sr && T.sr[key]) || "";
 
+// Bazni link je uvijek na srpskom; engleska verzija je na ?lang=en
 function getInitialLang() {
-  const fromUrl = new URLSearchParams(location.search).get("lang");
-  if (LANGS.includes(fromUrl)) return fromUrl;
-  try {
-    const saved = localStorage.getItem("lang");
-    if (LANGS.includes(saved)) return saved;
-  } catch {}
-  return (navigator.language || "").toLowerCase().match(/^(sr|hr|bs|me|sh)/) ? "sr" : "en";
+  return new URLSearchParams(location.search).get("lang") === "en" ? "en" : "sr";
 }
 
 function setLang(lang, save = true) {
@@ -34,9 +29,9 @@ function setLang(lang, save = true) {
   });
 
   if (save) {
-    try { localStorage.setItem("lang", lang); } catch {}
     const url = new URL(location.href);
-    url.searchParams.set("lang", lang);
+    if (lang === "sr") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", lang);
     history.replaceState(null, "", url);
   }
 }
