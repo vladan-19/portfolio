@@ -191,3 +191,34 @@ if (cvModal) {
     cvResizeTimer = setTimeout(() => { if (cvModal.open) cvRender(); }, 200);
   });
 }
+
+/* ===== Hover video preview projekata =====
+   Na hover se pušta snimak živog sajta (sa njegovim animacijama) koji se polako skroluje. */
+// Samo na uređajima s mišem (hover); na telefonima se video ne učitava uopšte.
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".card").forEach((card) => {
+    const video = card.querySelector(".card__video");
+    if (!video) return;
+    let leaveTimer;
+    const start = () => {
+      clearTimeout(leaveTimer);
+      if (!video.paused && video.classList.contains("is-playing")) return;
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+    const stop = () => {
+      video.classList.remove("is-playing");
+      leaveTimer = setTimeout(() => { video.pause(); video.currentTime = 0; }, 400);
+    };
+    video.addEventListener("playing", () => video.classList.add("is-playing"));
+    // Učitaj video unaprijed kad se kartica približi ekranu, da hover krene odmah
+    new IntersectionObserver((entries, obs) => {
+      if (entries[0].isIntersecting) { video.preload = "auto"; video.load(); obs.disconnect(); }
+    }, { rootMargin: "300px" }).observe(card);
+    card.addEventListener("mouseenter", start);
+    card.addEventListener("mouseleave", stop);
+    card.addEventListener("focus", start);
+    card.addEventListener("blur", stop);
+  });
+}
